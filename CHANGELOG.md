@@ -4,6 +4,30 @@ Versions below without a `v` prefix are internal development builds that
 came before the first public release (`v0.15.0`) — never separately
 published here, listed only so the release history makes sense.
 
+## v0.60.0 — 2026-12-05
+
+- New: "Find All Objects With This Event" in the right-click menu of an
+  event (Events window, Inspector, Code Editor 2 event headers) — lists
+  every object that has it, own or inherited. Collision events also get
+  "Find All Objects With Any Collision Event".
+- New: "Open <object>" for Collision events now also works in the Inspector
+  and Code Editor 2, and sits right below "Add Event".
+- New: "Project Statistics" (`Plugins` menu) — asset counts per type, plus
+  object, room and sprite figures.
+- New: Check Asset Usage covers Sounds and Scripts, including "Find
+  orphans". Scripts are checked by every function, enum and macro they
+  declare.
+- New: Check Asset Usage also lists collisions with an object's parents and
+  objects inheriting those events.
+- New: Toolbox Results is now a table with resource icons, sorting,
+  resizable columns, per-type filter buttons and a search box.
+- New: "Copy Name" / "Copy Unique ID" in the title bar menu of Room Editor
+  item properties windows; for instances they read "Copy Object Name" /
+  "Copy Instance ID".
+- New: with Code Editor 2 enabled, objects in the Inspector get green
+  Parent / Variable Definitions icons and a "Find Usages" button.
+- New: icons on entries in the File, Help, Build and Plugins menus.
+
 ## v0.50.1 — 2026-11-29
 
 - Fix: Preferences search no longer prints diagnostic lines to the Output panel.

@@ -49,11 +49,19 @@ Made by @gnysek from [gmclan.org](https://gmclan.org).
 **General addons** (from `Plugins` menu in top bar)
 
 - **Check Asset Usage** *(`Plugins` menu)* — a unified usage-checker window
-  covering Objects, Sprites, and Rooms: finds where a given asset is used
-  (objects, rooms, parents, code, room-object variable definitions), or
-  finds orphaned Objects/Sprites nothing references. Scope checkboxes let
+  covering Objects, Scripts, Sprites, Rooms and Sounds: finds where a given
+  asset is used (objects, rooms, parents, code, room-object variable
+  definitions), or finds orphaned Objects/Scripts/Sprites/Sounds nothing
+  references. Scripts are checked by every function, enum and macro they
+  declare. Scope checkboxes let
   you skip the GML-code scan or the other `.yy`-file scan, and filter out
   matches inside comments.
+- **Toolbox Results** *(bottom dock)* — the results of Check Asset Usage,
+  Advanced Search and Search Variable Overrides in a table with resource
+  icons, sorting, resizable columns, per-type filter buttons and a search
+  box.
+- **Native menu icons** *(`File`, `Help`, `Build` and `Plugins` menus)* —
+  icons next to frequently used entries.
 - **GM QoL Toolbox Options** *(`File > Preferences`, or `Plugins` menu)*
   — a real preferences page to turn every feature below on or off
   individually, plus a couple of settings like how many recent resources
@@ -70,6 +78,9 @@ Made by @gnysek from [gmclan.org](https://gmclan.org).
   search for, and find every room instance that overrides one of them via
   its per-instance properties. Can also extend the search to every
   child/subclass object.
+- **Project Statistics** *(`Plugins` menu)* — how many assets of each type
+  the project has, with a total, plus figures about objects, rooms and
+  sprites.
 - **Toolbar buttons** *(IDE main toolbar)* — quick-access buttons for
   `Search and Replace` and `Advanced Search`, next to the native
   collapse/expand-docks button.
@@ -87,9 +98,16 @@ Made by @gnysek from [gmclan.org](https://gmclan.org).
   edit window.
 - **Green section icons** *(Object Editor)* — the Parent and Variable
   Definitions icons light up when that section actually has content.
-- **Opening the collision object from the Events window** *(Object
-  Editor → Events window, right-click or middle-click a Collision
-  event)* — opens the editor for the object it collides with.
+- **Code Editor 2 support** *(Inspector)* — with Code Editor 2 enabled,
+  objects get the same green section icons in the Inspector, plus a
+  `Find Usages` button below the sprite selector.
+- **Opening the collision object** *(right-click an event; middle-click in
+  the Events window or Inspector)* — opens the editor for the object a
+  Collision event collides with.
+- **Find objects by event** *(right-click an event in the Events window,
+  Inspector or Code Editor 2 header)* — lists every object that has the same
+  event, own or inherited; Collision events can also be searched for any
+  target.
 - **`Collision (Select)...`** *(Object Editor → Add/Change Event)* — the
   same searchable object picker as when searching for parent/child objects, and similar to when selecting sprites for object.
 - **Force minimal width for Events window** *(Preferences, off by
@@ -117,6 +135,9 @@ Made by @gnysek from [gmclan.org](https://gmclan.org).
   Unique ID`** *(Room Editor: right-click an instance/asset in a layer's
   list)* — open the asset's editor in the workspace, find it in the Asset
   Tree, copy its name or the item's unique name.
+- **`Copy Name`**, **`Copy Unique ID`** *(Room Editor: right-click the
+  title bar of an item's properties window)* — for instances the entries
+  read `Copy Object Name` and `Copy Instance ID`.
 - **`Rearrange Windows`** *(right-click empty workspace canvas)* — lines
   up open windows into a column when gaps appear after closing some of
   them.
@@ -258,7 +279,9 @@ screenshots.
   an editor, results may differ slightly from what's on screen. Also, it means scanning disk a lot.
 - References built dynamically from strings (e.g.
   `asset_get_index("obj_" + x)`) are not detected.
-- Not tested with Code Editor 2
+- Code Editor 2 is only partly covered: the object features in the
+  Inspector and the event header menu support it, other features have not
+  been tested with it.
 
 ## Bug Reports
 

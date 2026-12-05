@@ -9,11 +9,15 @@ Quick jump:
   * [GM QoL Toolbox Options](#gm-qol-toolbox-options)
   * [Plugins → Advanced Search](#advanced-search)
   * [Plugins → Search Variable Overrides](#search-variable-overrides)
+  * [Plugins → Project Statistics](#project-statistics)
   * [IDE main toolbar — quick-access buttons](#toolbar-buttons)
   * [Plugins → Check Asset Usage](#check-asset-usage)
+  * [Toolbox Results — the results table](#toolbox-results)
+  * [File, Help, Build and Plugins menus — icons](#menu-icons)
   * [Object / Sprite Editor — Add to Favourites heart](#favourite-heart)
   * [Object Editor — green section icons](#object-editor-green-icons)
-  * [Object Editor — opening the collision object](#object-editor-events-open-collision)
+  * [Code Editor 2 — objects in the Inspector](#ce2-inspector)
+  * [Object Editor — event menu: opening the collision object, finding objects by event](#object-editor-events-open-collision)
   * [Object Editor — `Collision (Select)...`](#object-editor-collision-select)
   * [Object Editor — force minimal width for Events window](#object-editor-events-min-width)
   * [Image Editor — `Convert to Frames` Auto checkbox](#image-editor-convert-to-frames-auto)
@@ -98,6 +102,25 @@ Quick jump:
 ![Search Variable Overrides window](images/search-vd-main.png)
 ![Search Variable Overrides window](images/search-vd-vd.png)
 
+### <a id="project-statistics"></a>`Plugins → Project Statistics`
+
+- **Assets** — the number of assets of each type in the Asset Browser,
+  largest first, with a total. Groups (folders) are not counted.
+- **Objects** — objects with a parent or used as one, the deepest
+  inheritance chain, objects without a sprite or with a separate collision
+  mask, solid, persistent, invisible and physics objects, Variable
+  Definitions (including overridden inherited ones), and events (including
+  collision events).
+- **Rooms** — instances in total and in the fullest room, instances with
+  creation code or variable overrides, layers, and persistent rooms.
+- **Sprites** — frames in total, animated sprites, and sprites with nine
+  slice enabled.
+- Everything is counted from the project data the IDE has already loaded —
+  no files are read from disk, and lines of code are not counted.
+- The numbers are a snapshot; choose the menu entry again to refresh them.
+
+![Project Statistics window](images/project-stats.png)
+
 ### <a id="toolbar-buttons"></a>IDE main toolbar — quick-access buttons
 
 - Three new buttons next to the native collapse/expand-docks button:
@@ -121,25 +144,33 @@ Quick jump:
 
 ### <a id="check-asset-usage"></a>`Plugins → Check Asset Usage`
 
-- A unified usage-checker window covering **Object**, **Sprite**, and
-  **Room** — replaces the older separate "Check Object Usage" and "Check
+- A unified usage-checker window covering **Object**, **Script**,
+  **Sprite**, **Room**, and **Sound** — replaces the older separate "Check Object Usage" and "Check
   Sprite Usage" tools.
 - Pick an asset type, then **Select...** (the native picker for that
   type). Selecting one runs the scan immediately; **Check usage** re-runs
   it for the current selection.
 - **Find orphans** scans every asset of the selected type in the project
-  and lists the ones with no usage at all. Only available for Object/
-  Sprite — "orphan" isn't a meaningful concept for Room.
+  and lists the ones with no usage at all. Not available for Room, where
+  "orphan" isn't a meaningful concept. Scripts that declare no function,
+  enum or macro are not reported, and references built dynamically from
+  strings are not detected.
 - What counts as "usage" depends on the type:
   - **Object** — PARENT OBJECT / CHILD OBJECTS (project model), COLLISION
-    EVENTS referencing the object, ROOM INSTANCES grouped by room + layer.
+    EVENTS referencing the object or one of its parents (including objects
+    that inherit those events), ROOM INSTANCES grouped by room + layer.
   - **Sprite** — every typed reference from the project model (objects
     using it as sprite or collision mask, rooms, tile sets, particle
     systems, ...), grouped by resource type.
+  - **Sound** — every typed reference from the project model, grouped by
+    resource type.
+  - **Script** — the script's name and every function, enum and macro it
+    declares are searched for; only usages outside the script's own file
+    are listed.
   - **Room** — every Object's Variable Definitions list is also checked
     for Asset-type variables pointing at that room, in addition to direct
     references.
-  - All three also fall back to a **GML CODE** / **OTHER .yy FILES** scan
+  - All types also fall back to a **GML CODE** / **OTHER .yy FILES** scan
     of the project's files for the asset's name, for references the
     project model doesn't track directly.
 - **Search in GML code** / **Search in other .yy files** checkboxes let
@@ -147,8 +178,8 @@ Quick jump:
   results". **Ignore comments** (GML scan only, on by default) filters out
   matches that fall inside comments. **Search also for all children**
   (Object only) extends the check to every descendant object too.
-- Every result row opens the corresponding resource; code hits jump
-  straight to the matching line.
+- Results are listed in [Toolbox Results](#toolbox-results); double-click a
+  row to open the resource, code hits jump straight to the matching line.
 - The type/scope checkbox selections are remembered for the rest of the
   IDE session (not saved to disk).
 - A **Usage** button opens this same report pre-selected for the asset
@@ -159,6 +190,27 @@ Quick jump:
 ![Check Asset Usage window](images/check-asset-usage.png)
 ![Object Usage button](images/asset-usage-object.png)
 ![Object Usage button](images/asset-usage-sprite.png)
+
+### <a id="toolbox-results"></a>Toolbox Results — the results table
+
+- A panel in the bottom dock, shared by [Check Asset
+  Usage](#check-asset-usage), [Advanced Search](#advanced-search), [Search
+  Variable Overrides](#search-variable-overrides) and [finding objects by
+  event](#object-editor-events-open-collision).
+- Columns **Type**, **Match**, **Resource**, **Line** and **Column**, with
+  resource icons. Sort by Type, Match or Resource, and drag the column
+  edges to resize them.
+- One filter button per result type, with a count, and a search box that
+  narrows the list as you type.
+- Double-click a row to open it.
+
+### <a id="menu-icons"></a>File, Help, Build and Plugins menus — icons
+
+- **File** — New, Open, Save and Preferences.
+- **Help** — Open Manual, Report a Bug and Open Project in Explorer.
+- **Build** — Run, Debug, Clean, Create Executable and Deploy.
+- **Plugins** — Advanced Search and Check Asset Usage.
+- The File, Help and Build icons can be turned off in Preferences.
 
 ### <a id="favourite-heart"></a>Object / Sprite Editor — "Add to Favourites" heart
 
@@ -183,18 +235,39 @@ Quick jump:
 
 ![Object green icons](images/green-icons.png)
 
-### <a id="object-editor-events-open-collision"></a>Object Editor — "Events" window: opening the collision object
+### <a id="ce2-inspector"></a>Code Editor 2 — objects in the Inspector
 
-- Right-clicking a **Collision** event in the Events window adds a new
-  entry to the existing menu (alongside Add/Cut/Copy/Paste/Duplicate/
-  Change/Delete): `Open <object name>`, which opens the editor for the
-  object it collides with.
-- **Middle mouse button** clicked on such a row does the same thing
-  immediately, without opening the menu.
-- Also works for Collision events inherited from a parent (greyed-out
-  rows).
+- With Code Editor 2 enabled there is no compact object edit window, so the
+  same additions appear in the Inspector instead.
+- The **Parent** and **Variable Definitions** section icons light up green
+  when the section has content.
+- A **Find Usages** button below the sprite selector opens [Check Asset
+  Usage](#check-asset-usage) for the selected object.
+- Controlled by the same Preferences options as the green icons and the
+  Usage button.
+
+### <a id="object-editor-events-open-collision"></a>Object Editor — event menu: opening the collision object, finding objects by event
+
+Extra entries in the right-click menu of an event, available in the Object
+Editor's Events window, in the Inspector's event list and on event headers
+in Code Editor 2. On own events they sit right below **Add Event**, on
+inherited events below **Open Parent Object**.
+
+- **`Open <object name>`** *(Collision events)* — opens the editor for the
+  object it collides with. In the Events window and the Inspector, a
+  **middle mouse button** click on the row does the same without opening
+  the menu.
+- **`Find All Objects With This Event`** — lists in the **Toolbox Results**
+  tab every object that has this event. Type **Event** is an object's own
+  event (double-click opens its code), type **Object** is an object that
+  inherits it (double-click opens the object). For a Collision event only
+  collisions with the same object match.
+- **`Find All Objects With Any Collision Event`** *(Collision events)* —
+  the same list for Collision events with any target.
+- Both can be turned off separately in Preferences.
 
 ![Open object context menu](images/open-object-context.png)
+![Find objects by event](images/find-event.png)
 
 ### <a id="object-editor-collision-select"></a>Object Editor — "Add Event"/"Change Event": `Collision (Select)...`
 
@@ -278,6 +351,13 @@ right under `Open Properties`):
   line; `Edit Asset` and `Find in Resource Tree` use the first one.
 - Each entry has its own switch in Preferences (`Copy Unique ID` follows
   `Copy Name`).
+- When only instances are selected, the two copy entries read `Copy Object
+  Name` and `Copy Instance ID`.
+
+**Room Editor — item properties window** (right-click its title bar):
+
+- `Copy Name` and `Copy Unique ID`, for instances `Copy Object Name` and
+  `Copy Instance ID`.
 
 ![Room instance context menu](images/room-instance-context.png)
 
