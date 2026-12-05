@@ -4,6 +4,11 @@ Versions below without a `v` prefix are internal development builds that
 came before the first public release (`v0.15.0`) — never separately
 published here, listed only so the release history makes sense.
 
+## v0.60.3 — 2026-12-05
+
+- Fix: changing an option no longer overwrites other plugins' settings in the
+  shared `plugins_settings.json`, and a damaged file is left untouched.
+
 ## v0.60.2 — 2026-12-05
 
 - Fix: "Project Statistics" no longer shows "Rooms" twice; the Rooms section
