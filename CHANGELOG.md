@@ -4,6 +4,11 @@ Versions below without a `v` prefix are internal development builds that
 came before the first public release (`v0.15.0`) — never separately
 published here, listed only so the release history makes sense.
 
+## v0.60.2 — 2026-12-05
+
+- Fix: "Project Statistics" no longer shows "Rooms" twice; the Rooms section
+  now shows the numbers of UI layers and flex panels instead.
+
 ## v0.60.1 — 2026-12-05
 
 - Fix: the plugin no longer prints startup and diagnostic lines to the
