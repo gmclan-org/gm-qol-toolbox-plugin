@@ -4,6 +4,11 @@ Versions below without a `v` prefix are internal development builds that
 came before the first public release (`v0.15.0`) — never separately
 published here, listed only so the release history makes sense.
 
+## v0.60.1 — 2026-12-05
+
+- Fix: the plugin no longer prints startup and diagnostic lines to the
+  Output panel; only error messages remain.
+
 ## v0.60.0 — 2026-12-05
 
 - New: "Find All Objects With This Event" in the right-click menu of an
