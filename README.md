@@ -147,6 +147,10 @@ Made by @gnysek from [gmclan.org](https://gmclan.org).
 - **`Shift+F4`** *(global hotkey)* — a list of the last 30 resources by
   open/close order, a quick way back to something you just closed.
 
+All of the plugin's hotkeys (`F11`, `Shift+F4`, and `I`/`M` in the Room
+Editor) can be changed under `Preferences > Keyboard`, group "GM QoL
+Toolbox".
+
 **Room Editor**
 
 - **Move Assets** *(Room Editor toolbar, or the `M` key)* — shifts the

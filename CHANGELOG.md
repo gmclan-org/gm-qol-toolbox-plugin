@@ -4,6 +4,13 @@ Versions below without a `v` prefix are internal development builds that
 came before the first public release (`v0.15.0`) — never separately
 published here, listed only so the release history makes sense.
 
+## v0.61.0 — 2026-12-06
+
+- New: the plugin's hotkeys (`F11` bottom dock, `Shift+F4` Recent Resources,
+  `I` and `M` in the Room Editor) can be changed under Preferences >
+  Keyboard, in one "GM QoL Toolbox" group. Defaults are unchanged, and the
+  "Press F11" hint on the bottom dock follows the new key.
+
 ## v0.60.3 — 2026-12-05
 
 - Fix: changing an option no longer overwrites other plugins' settings in the

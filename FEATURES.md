@@ -316,7 +316,9 @@ inherited events below **Open Parent Object**.
   `Step Into` — `Shift+F11` (`Step Out`) is not intercepted.
 - The bottom dock's collapse bar now shows a "Press F11 to hide" hint on
   the right (in a smaller font than the rest of the UI), so the shortcut
-  is discoverable without reading the README.
+  is discoverable without reading the README. The key can be changed under
+  `Preferences > Keyboard` (group "GM QoL Toolbox"); the hint follows the
+  new key.
 
 ![F11](images/press-f11.png)
 
@@ -377,6 +379,8 @@ right under `Open Properties`):
 
 ### <a id="shift-f4-recent-resources"></a>`Shift+F4` — Recent Resources
 
+- The key can be changed under `Preferences > Keyboard` (group
+  "GM QoL Toolbox").
 - A list of recently used resources, most-recently-used first — a
   resource moves to the top both when opened and when its editor is
   closed. Limited to 5–40 entries (configurable in Preferences, default
