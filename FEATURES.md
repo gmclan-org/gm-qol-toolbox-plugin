@@ -526,8 +526,9 @@ Results in `!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_``abc
 ### <a id="workspace-split-buttons"></a>Workspace tabs — split buttons
 
 - In the tab strip, before the tab-list dropdown: **Split Workspace
-  Vertically** and **Split Workspace Horizontally** icons. Each is hidden
-  while the matching native menu entry would be greyed out.
+  Vertically** and **Split Workspace Horizontally** icons. Each is disabled
+  while the matching native menu entry would be greyed out. They split the
+  pane they sit on, also in detached IDE windows.
 - After the dropdown: **Close Split Workspace** (an X).
 - The last tab of a split tile also gets its native X back, which closes
   the split.

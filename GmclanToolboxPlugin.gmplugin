@@ -1,6 +1,6 @@
 {
   "name": "GmclanToolboxPlugin",
-  "bundle_version": "0.61.0",
+  "bundle_version": "0.61.1",
   "bundle_description": "GM QoL Toolbox (gmclan.org) - adds a Plugins menu with project tooling.",
   "required": false,
   "feature_flag": null,
@@ -8,22 +8,22 @@
     {
       "plugin_name": "GmclanToolboxPlugin",
       "localised_name": "GM QoL Toolbox",
-      "plugin_version": "0.61.0",
+      "plugin_version": "0.61.1",
       "type": "System",
       "plugin_data": null,
       "description": "GM QoL Toolbox - adds a Plugins menu with a Check Object Usage command.",
       "required_assemblies": [
         {
           "assembly_name": "GmclanToolboxPlugin",
-          "version": "0.61.0",
+          "version": "0.61.1",
           "path": "GmclanToolboxPlugin.dll",
-          "checksum": "qJXMeHP/oOZzBc76hggtJlnr0denmO5EYRHhB4IktCE="
+          "checksum": "ABDTKt4deo6epY3ofQp4nHFnevZ72RaEJPytJ179CGM="
         }
       ],
       "dependencies": []
     }
   ],
   "author": "gmclan.org",
-  "signature": "QN14EUSwyLdLcdwdim5Y16MaZmwWTP9BDUJ0yXyNtPj/Us1wvL8ufzRRuz6lI6dBq0cPDd1Kjki03hxBFY0e6O9uhp5ySADLgrP5mZoAFWnkJxFwgt\u002Bl7IvQRJEK6/XiFwUnd5MK1XDwoKoWOD1dWJcjhamMNOM1TprTmDMKdLVx8egP/riLPFcUzvFVSr\u002Bv7WOG/UI\u002BzX4IFEs760bD3dbl\u002BxhRrFGR5MbYAm9sH1sc1yUMD7TcmkhkeksfKjSMx\u002B6R\u002BUWLTE9cOEBy3Z97IGHc6qjAPl2aAgPYSNEuQ8CRXr69wdA8sYwyQAcanat2EFSe0FUdyUkDTeNWSB/lgA==",
-  "verify": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv62049mZexrsUvXz64MQRScO6xdwN0DTRt5llRwelwBAgkKCb2xyHkjGkc0ZiTt6vYTN/Fgn\u002BxmXZ29B4nxWvh0zu8JxYCS9QM2ju9qeTNxlvAu6vsvXrGhU8MgzSHOWbLYqIxZU33lJZIKYKhuioVPrRRMJly/vaeYlrNGRcvJRt6byaLlSTmNlsy0zcYv8hL\u002B/oCw\u002BdX24Dj16YAlxnRkdBUfDwjBk8yfaEsyryleXHtPQp10IFG5j0gEAJKQFRYAOMVkq6X4JSqQfoblx/YXX2Gt9KsMoNdSKjq2kg1uq3ya7esesE8OCaKgcI2AOAV7UvNAptLa5FdsROshDgQIDAQAB"
+  "signature": "CshwL/D0mSOadDCeydcDyE\u002BHz9ka3H9XrL1lcYclhRGMqmvgdFrGY4rFI08zJtxvhyyx8TnadryPGtig27syYOOdu8tdZ/9ibJZk0vEWZf/wmo8kcGuTtsA21/Ajht5kZygoiHvCAdmM8tcTa974uL/slCAb3wEi9KteQWugpTUY2I\u002Be/7eleyfOqjdk2388UJumHa4Eaj5WMZl/WpAcALJ\u002BsleUQNBnNLEqn7TQwj30x7azYMAEoXB0GGFJ0\u002ByoGEhcIZJfVfq/mnulMnJ4dX2QtirQdfIaCRU\u002BpAcumdDNnKaiSpW4kKXz1vsmLk4TT9d2d9Ui1XDmglKgrghGlQ==",
+  "verify": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsUkZuaqVXNSOzgs\u002Bws8dOofkdKDSFyJ89cpC0iTdF2VOO98nS5IJqUNTr4XXIGpLaHbCIxDkpM7ioWVa8EmuRZyoJt6Tn7bpfowO1c9n32FmrNvdqhPXFJA7GOaIIACUAUcvc0lRKyJVHiKwUeJxwa2bumMNCxJj9s6oSR44jFzaefNILWz8q\u002BYGtbKUzE6P\u002BJ31OjjZN0xz8JmyV\u002BWO9KidXmZDMqsBbyPmDB/bP3X1\u002BR6IIg1x6zu5XswKr3dllHEse6EIAEfJLmgY0RhMSH8fNpuVMweY8lqarCCVVTys6HXi/lOdFlBA0ZfEkyXILxHAV9S2\u002ByFAy7/KW\u002BNq/QIDAQAB"
 }

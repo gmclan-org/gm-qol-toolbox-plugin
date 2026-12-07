@@ -191,7 +191,8 @@ Toolbox".
 
 - **Split Workspace buttons** *(tab strip)* — "Split Vertically /
   Horizontally" icons and a "Close Split Workspace" X right in the tab
-  strip, so you don't have to dig through the menu.
+  strip, in the main and detached windows, so you don't have to dig through
+  the menu.
 
 **Preferences**
 

@@ -4,6 +4,12 @@ Versions below without a `v` prefix are internal development builds that
 came before the first public release (`v0.15.0`) — never separately
 published here, listed only so the release history makes sense.
 
+## v0.61.1 — 2026-12-07
+
+- Fix: the Split Workspace buttons were missing on Beta 2026.200 with its new
+  flexible splitting. Each button now splits the pane it sits on.
+- Split Workspace buttons now also show in detached IDE windows.
+
 ## v0.61.0 — 2026-12-06
 
 - New: the plugin's hotkeys (`F11` bottom dock, `Shift+F4` Recent Resources,
